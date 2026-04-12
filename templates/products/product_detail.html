@@ -20,15 +20,14 @@
         <p>{{ product.description }}</p>
 
         {% if product.in_stock %}
-            <p class="text-success">✓ In Stock ({{ product.stock }} left)</p>
-            <!-- Cart button goes here — your friend will wire this up in Phase 3 -->
-            <form method="post" action="{% url 'add_to_cart' product.id %}">
-                {% csrf_token %}
-                <button type="submit" class="btn btn-dark btn-lg">Add to Cart</button>
-            </form>
-        {% else %}
-            <p class="text-danger">Out of Stock</p>
-        {% endif %}
+        <p class="text-success">✓ In Stock ({{ product.stock }} left)</p>
+        <form method="post" action="{% url 'add_to_cart' product.id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-dark btn-lg">Add to Cart</button>
+        </form>
+    {% else %}
+        <p class="text-danger">Out of Stock</p>
+    {% endif %}
     </div>
 </div>
 {% endblock %}
