@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Products — SwiftShop{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">All Products</h2>
+
+<!-- Category filter buttons -->
+<div class="mb-4 d-flex gap-2 flex-wrap">
+    <a href="/" class="btn btn-sm {% if not selected_category %}btn-dark{% else %}btn-outline-dark{% endif %}">
+        All
+    </a>
+    {% for category in categories %}
+        <a href="?category={{ category.slug }}"
+           class="btn btn-sm {% if selected_category == category %}btn-dark{% else %}btn-outline-dark{% endif %}">
+            {{ category.name }}
+        </a>
+    {% endfor %}
+</div>
+
+<!-- Product grid -->
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for product in products %}
+    <div class="col">
+        <div class="card h-100">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" class="card-img-top" style="height:200px; object-fit:cover;">
+            {% else %}
+                <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height:200px;">
+                    No Image
+                </div>
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ product.name }}</h5>
+                <p class="card-text text-muted">{{ product.description|truncatewords:15 }}</p>
+                <p class="fw-bold">${{ product.price }}</p>
+                {% if product.in_stock %}
+                    <span class="badge bg-success">In Stock</span>
+                {% else %}
+                    <span class="badge bg-danger">Out of Stock</span>
+                {% endif %}
+            </div>
+            <div class="card-footer">
+                <a href="{% url 'product_detail' product.slug %}" class="btn btn-dark w-100">View Product</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+        <p class="text-muted">No products found.</p>  <!-- shows if queryset is empty -->
+    {% endfor %}
+</div>
+{% endblock %}
